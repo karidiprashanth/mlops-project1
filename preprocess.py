@@ -4,6 +4,5 @@ def read_data(path):
     data = pd.read_csv(path)
     data.dropna()
     return data
-data1 = read_data(path)
-print(data1.describe())
-
+cleaned_data = read_data(path)
+print(cleaned_data.describe())
