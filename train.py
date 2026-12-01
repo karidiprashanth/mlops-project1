@@ -4,7 +4,10 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import train_test_split
 def train(data: str, trees: int, seed: int = 42) -> float:
     df = pd.read_csv(data)
-#   X, y = df.drop(columns=["churn"]), df["churn"]
+    df.index = range(1, len(df) + 1)
+    df.index.name = 'ID'
+    df = df["tenure","Churn"]
+    X, y = df.drop(columns=["Churn"]), df["Churn"]
     Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.2, stratify=y, random_state=seed)
     model = RandomForestClassifier(n_estimators=trees, random_state=seed).fit(Xtr, ytr)
     joblib.dump(model, "model.joblib")
