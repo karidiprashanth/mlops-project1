@@ -74,7 +74,7 @@ def clean(df: pd.DataFrame) -> pd.DataFrame:
     df["TotalCharges"] = pd.to_numeric(df["TotalCharges"], errors="coerce")
     n_missing = df["TotalCharges"].isna().sum()
     # Customers with tenure 0 have not been billed yet, so 0 is the right fill.
-    df["TotalCharges"] = df["TotalCharges"].fillna(0.0)
+    df["TotalCharges"] = df["TotalCharges"].fillna().mean
     print(f"Converted TotalCharges to numeric; filled {n_missing} blank(s) with 0")
 
     # SeniorCitizen is 0/1 but means Yes/No: treat it as a category.
