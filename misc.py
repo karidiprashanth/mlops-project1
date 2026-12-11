@@ -10,8 +10,8 @@ X, y = load_breast_cancer(return_X_y=True)
 models = {
     "baseline": DummyClassifier(strategy="most_frequent"),
     "logreg": make_pipeline(
-        StandardScaler(), LogisticRegression(max_iter=1000)),
-    "forest": RandomForestClassifier(random_state=42),
+        StandardScaler(), LogisticRegression(max_iter=10000)),
+    "forest": RandomForestClassifier(random_state=42,n_estimators=9),
 }
 for name, m in models.items():
     s = cross_val_score(m, X, y, cv=5, scoring="f1")
