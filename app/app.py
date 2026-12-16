@@ -1,5 +1,4 @@
 from pathlib import Path
-
 import joblib
 import numpy as np
 from flask import Flask, jsonify, request
@@ -7,6 +6,7 @@ from flask import Flask, jsonify, request
 app = Flask(__name__)
 MODEL_PATH = Path(__file__).resolve().parent.parent / "models" / "model.joblib"
 model = joblib.load(MODEL_PATH)  # load once, at startup
+
 @app.get("/health")
 def health():
     return jsonify(status="ok")
