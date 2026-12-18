@@ -1,0 +1,29 @@
+# Keep the build context small: only app/, models/, wsgi.py, serve.py and
+# requirements.txt are needed. Without this file Docker would send everything,
+# including the ~100 MB events.csv files, to the build.
+
+# Data and outputs
+dataset/
+events.csv
+reports/
+metrics.json
+notebooks/
+
+# Git, editors and tools
+.git/
+.gitattributes
+.vscode/
+.spyproject/
+.ipynb_checkpoints/
+.DS_Store
+
+# Python caches and tests
+__pycache__/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+tests/
+
+# Docker files themselves
+Dockerfile
+.dockerignore

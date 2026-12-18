@@ -1,0 +1,10 @@
+# Non-secret settings, injected into the containers as environment variables.
+# Read by serve.py (gunicorn). Change a value, then: kubectl rollout restart deployment/iris-api
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: iris-api-config
+  namespace: mlops-demo
+data:
+  WEB_CONCURRENCY: "2"
+  LOG_LEVEL: "info"

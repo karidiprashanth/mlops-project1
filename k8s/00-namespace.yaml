@@ -1,0 +1,5 @@
+# A namespace keeps all demo objects together; deleting it removes everything.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: mlops-demo

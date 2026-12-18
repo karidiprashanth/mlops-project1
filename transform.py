@@ -5,10 +5,12 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline, make_pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
-df = pd.read_parquet("data/processed/customers.parquet")
-X, y = df.drop(columns=["customer_id", "churn"]), df["churn"]
-num = ["tenure_years", "monthly_charges", "total_charges"]
-cat = ["contract", "payment_method", "region"]
+
+df = pd.read_csv("dataset/Churn.csv")
+df["TotalCharges"] = pd.to_numeric(df["TotalCharges"], errors="coerce")  # blanks -> NaN, imputed below
+X, y = df.drop(columns=["customerID", "Churn"]), (df["Churn"] == "Yes").astype(int)
+num = ["tenure", "MonthlyCharges", "TotalCharges"]
+cat = ["Contract", "PaymentMethod", "InternetService"]
 num_pipe = make_pipeline(SimpleImputer(strategy="median"), StandardScaler())
 cat_pipe = make_pipeline(SimpleImputer(strategy="most_frequent"),
                          OneHotEncoder(handle_unknown="ignore"))

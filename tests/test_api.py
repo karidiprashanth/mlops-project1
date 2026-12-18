@@ -64,21 +64,11 @@ def test_predict_rejects_non_json_body(client):
     assert r.status_code == 400
 
 
-# --- known endpoint bugs: these should pass once app.predict is fixed ---
-
-@pytest.mark.xfail(
-    reason="empty feature list reaches model.predict and raises 500 instead of 400",
-    strict=True,
-)
 def test_predict_empty_feature_list_is_rejected(client):
     r = client.post("/predict", json={"features": []})
     assert r.status_code == 400
 
 
-@pytest.mark.xfail(
-    reason="reshape(-1, n) silently folds a malformed row into several rows",
-    strict=True,
-)
 def test_predict_rejects_row_with_too_many_values(client):
     n = model.n_features_in_
     r = client.post("/predict", json={"features": [[1.0] * (2 * n)]})

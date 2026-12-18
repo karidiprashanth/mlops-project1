@@ -1,0 +1,7 @@
+# Everything needed to work on the project locally (not installed in the image).
+-r requirements.txt
+pandas==3.1.0
+scipy==1.18.1
+matplotlib==3.11.2
+pyarrow
+pytest==9.1.1

@@ -1,0 +1,58 @@
+# Runs 3 identical Pods of the Module 6 image. The Deployment creates a
+# ReplicaSet, and the ReplicaSet keeps exactly 3 Pods running.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: iris-api
+  namespace: mlops-demo
+  labels:
+    app: iris-api
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: iris-api          # manages Pods with this label
+  strategy:
+    type: RollingUpdate      # replace Pods gradually during an update
+    rollingUpdate:
+      maxUnavailable: 1
+      maxSurge: 1
+  template:                  # the Pod template
+    metadata:
+      labels:
+        app: iris-api
+    spec:
+      containers:
+        - name: api
+          image: iris-api:1.0
+          imagePullPolicy: IfNotPresent   # use the locally built image
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: iris-api-config     # WEB_CONCURRENCY, LOG_LEVEL
+          env:
+            - name: API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: iris-api-secret
+                  key: API_KEY
+          resources:
+            requests:                     # what the scheduler reserves
+              cpu: 100m
+              memory: 256Mi
+            limits:                       # hard ceiling
+              cpu: 500m
+              memory: 512Mi
+          readinessProbe:                 # send traffic only when ready
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:                  # restart the container if it hangs
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 15
+            periodSeconds: 10
